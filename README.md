@@ -34,8 +34,7 @@
 ### 1. Клонувати / розпакувати проєкт
 
 ```bash
-git clone https://github.com/your-repo/voe-schedule.git
-cd voe-schedule
+git clone https://github.com/Dimokat/VOE-Power-Outage-Schedule
 ```
 
 або просто покладіть `schedule_app.py` та `requirements.txt` в одну папку.
