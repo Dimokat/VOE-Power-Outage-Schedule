@@ -1,0 +1,16 @@
+# ─────────────────────────────────────────────────────────────
+#  Графік відключень — voe.com.ua
+#  Python >= 3.10 required
+# ─────────────────────────────────────────────────────────────
+
+# UI
+customtkinter>=5.2.2
+
+# HTTP + HTML parsing
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+
+# Cloudflare bypass (optional but recommended)
+# Requires a Chromium-based browser installed on the system
+# (Brave / Chrome / Chromium / Edge)
+DrissionPage>=4.0.0

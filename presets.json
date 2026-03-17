@@ -1,0 +1,51 @@
+{
+    "last_used_index": 1,
+    "items": [
+        {
+            "name": "вулиця Соборна, 8",
+            "city": {
+                "id": "522655500",
+                "label": "смт. Вендичани (Могилів-Подільський Район/М.Могилів-Подільський)"
+            },
+            "street": {
+                "id": "16630",
+                "label": "вулиця Соборна"
+            },
+            "house": {
+                "id": "369079",
+                "label": "8"
+            }
+        },
+        {
+            "name": "проспект Юності, 27/22",
+            "city": {
+                "id": "510100000",
+                "label": "м. Вінниця (Вінницька Область/М.Вінниця)"
+            },
+            "street": {
+                "id": "1783",
+                "label": "проспект Юності"
+            },
+            "house": {
+                "id": "48648",
+                "label": "27/22"
+            }
+        }
+    ],
+    "cookies": {
+        "cf_clearance": "32QVmQw8JjO3LFCpZqZ2LCITF7FNr8i.K8szrtwrWDk-1773785595-1.2.1.1-gq93c7a.MjjBhZFJ8xQvSc8mzrLriRWx1icEx_.MSoUM6z9VqxtmRufyzmvqOY393rTTX0qSwKZE4_kk38F0ykayVCFYWj75BSgMKeiv166yDB4MdmLLtqmkKdjxwbR5fveP8G9ChcZY4keLEh8njmHyZnNSMcbYjazq7QXzvA15SQ3dpg02gXBFEkSiW_LacgfJgbf4Ozznyz.n8lsoQssQ7wkABEQ.WYeTcP18jxD6pWaXQnQoo7jcR9rCxj5UTAPB_RohhfFKZ0w4Wz_HIfcWHTAQMSRx7UJp8Phk608MKqHn.rorJhgEpufaktzEKhLIreze2tEjRv7ePaGdyw",
+        "_ga_J72HFRQ0NJ": "GS2.3.s1770213667$o1$g0$t1770213667$j60$l0$h0",
+        "_gid": "GA1.3.152667878.1773159397",
+        "_gat": "1",
+        "_ga": "GA1.3.1289189520.1773159397",
+        "f_search_type": "0",
+        "f_city": "%D1%81%D0%BC%D1%82.%20%D0%92%D0%B5%D0%BD%D0%B4%D0%B8%D1%87%D0%B0%D0%BD%D0%B8%20%28%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D1%96%D0%B2-%D0%9F%D0%BE%D0%B4%D1%96%D0%BB%D1%8C%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%A0%D0%B0%D0%B9%D0%BE%D0%BD%2F%D0%9C.%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D1%96%D0%B2-%D0%9F%D0%BE%D0%B4%D1%96%D0%BB%D1%8C%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%29",
+        "f_city_id": "522655500",
+        "f_street": "%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%20%D0%A1%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D0%B0",
+        "f_street_id": "16630",
+        "f_house": "8",
+        "f_house_id": "369079",
+        "cf_chl_rc_ni": "1"
+    },
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+}
