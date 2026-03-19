@@ -211,20 +211,31 @@ def sort_key_from_day(day_name: str) -> str:
     dp = parts[1].split(".")
     return f"{dp[1]}.{dp[0]}" if len(dp) >= 2 else day_name
 
-
 def get_cell_status(element) -> int:
+    """
+    Extract outage status from a disconnection-detailed-table-cell (or sub-) div.
+
+    Class semantics (new site layout):
+        no_disconnection              → 0  no outage planned
+        has_disconnection + confirm_1 → 1  confirmed outage
+        has_disconnection + confirm_2 → 2  possible outage
+        has_disconnection + confirm_3 → 3  had power  (past hour, returned by API)
+        has_disconnection + confirm_4 → 4  outage was (past hour, returned by API)
+        has_disconnection + confirm_5 → 5  possible past outage
+    """
     if not element:
         return 0
     classes = element.get("class", [])
+    if "no_disconnection" in classes:
+        return 0
     if "has_disconnection" in classes:
-        if "confirm_1" in classes:
-            return 1
-        if "confirm_0" in classes:
-            return 2
-    if element.find("div", class_="disconnection_confirm_1"):
+        for cls in classes:
+            if cls.startswith("confirm_"):
+                try:
+                    return int(cls.split("_", 1)[1])
+                except (ValueError, IndexError):
+                    pass
         return 1
-    if element.find("div", class_="disconnection_confirm_0"):
-        return 2
     return 0
 
 
@@ -334,28 +345,60 @@ class VOEClient:
     def _parse_schedule_html(self, html: str) -> dict:
         soup = BeautifulSoup(html, "html.parser")
         result: dict[str, dict] = {}
-        for day_legend in soup.select("div.legend.day_col"):
-            day_name = " ".join(day_legend.text.split())
-            if not day_name:
-                continue
-            cells, sib = [], day_legend
-            for _ in range(24):
-                sib = sib.find_next_sibling("div")
-                if not sib or "cell" not in sib.get("class", []):
-                    break
-                cells.append(sib)
-            if len(cells) != 24:
-                continue
+
+        container = soup.find("div", class_="disconnection-detailed-table-container")
+        if not container:
+            return result
+
+        all_divs = container.find_all(
+            "div", class_="disconnection-detailed-table-cell", recursive=False
+        )
+
+        current_day: Optional[str] = None
+        current_cells: list = []
+
+        def flush_day() -> None:
+            nonlocal current_day, current_cells
+            if current_day is None or len(current_cells) != 24:
+                current_day = None
+                current_cells = []
+                return
             day_sched: dict[str, tuple[int, int]] = {}
-            for hour_key, cell in zip(HOUR_KEYS, cells):
-                if "full_hour" in cell.get("class", []):
-                    s = get_cell_status(cell)
-                    day_sched[hour_key] = (s, s)
+            for hour_key, cell in zip(HOUR_KEYS, current_cells):
+                classes = cell.get("class", [])
+                if "no_disconnection" in classes:
+                    day_sched[hour_key] = (0, 0)
+                elif "has_disconnection" in classes:
+                    if "full_hour" in classes:
+                        s = get_cell_status(cell)
+                        day_sched[hour_key] = (s, s)
+                    else:
+                        blocks = cell.find_all("div", class_="hour_block")
+                        if len(blocks) >= 2:
+                            sl = get_cell_status(blocks[0])
+                            sr = get_cell_status(blocks[1])
+                        else:
+                            s = get_cell_status(cell)
+                            sl = sr = s
+                        day_sched[hour_key] = (sl, sr)
                 else:
-                    lh = cell.select_one("div.half.left")
-                    rh = cell.select_one("div.half.right")
-                    day_sched[hour_key] = (get_cell_status(lh), get_cell_status(rh))
-            result[day_name] = day_sched
+                    day_sched[hour_key] = (0, 0)
+            result[current_day] = day_sched
+            current_day = None
+            current_cells = []
+
+        for div in all_divs:
+            classes = div.get("class", [])
+            if "head" in classes:
+                continue
+            if "legend" in classes and "day_col" in classes:
+                flush_day()
+                current_day = " ".join(div.text.split())
+                current_cells = []
+            elif "cell" in classes and current_day is not None:
+                current_cells.append(div)
+
+        flush_day()
         return result
 
 
@@ -413,8 +456,8 @@ class ScheduleApp(ctk.CTk):
         super().__init__()
 
         self.title("Графік відключень — voe.com.ua")
-        self.geometry("1540x860")
-        self.minsize(900, 600)
+        self.geometry("1600x1000")
+        self.minsize(900, 800)
 
         self.client = VOEClient()
         self.presets = PresetManager()
@@ -472,7 +515,7 @@ class ScheduleApp(ctk.CTk):
         ).grid(row=0, column=0, padx=16, pady=(18, 6), sticky="w")
 
         ctk.CTkLabel(
-            self.sidebar, text="voe.com.ua  |  Вінницяобленерго",
+            self.sidebar, text="інформація з: voe.com.ua  |  Вінницяобленерго",
             font=ctk.CTkFont(size=11), text_color="gray",
         ).grid(row=1, column=0, padx=16, pady=(0, 14), sticky="w")
 
@@ -1057,6 +1100,8 @@ class ScheduleApp(ctk.CTk):
                 sl, sr = day_data[hour_key]
                 h_int  = int(hour_key.split(":")[0])
 
+                # Adjust past hours for today (only if the API hasn't already
+                # returned a past-status code, i.e. status < 3).
                 if is_today:
                     if h_int < now.hour:
                         sl = sl + 3 if sl < 3 else sl
