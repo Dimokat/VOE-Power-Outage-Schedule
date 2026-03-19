@@ -1,5 +1,5 @@
 {
-    "last_used_index": -1,
+    "last_used_index": 1,
     "items": [
         {
             "name": "вулиця Соборна, 8",
@@ -41,7 +41,7 @@
         "f_search_type": "0",
         "f_city": "%D0%BC.%20%D0%92%D1%96%D0%BD%D0%BD%D0%B8%D1%86%D1%8F%20%28%D0%92%D1%96%D0%BD%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B0%20%D0%9E%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2F%D0%9C.%D0%92%D1%96%D0%BD%D0%BD%D0%B8%D1%86%D1%8F%29",
         "f_city_id": "510100000",
-        "f_street": "%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%AE%D0%BD%D0%BE%D1%81%D1%82%D1%96",
+        "f_street": "%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82.%20%D0%AE%D0%BD%D0%BE%D1%81%D1%82%D1%96",
         "f_street_id": "1783",
         "f_house": "27%2F22",
         "f_house_id": "48648",
